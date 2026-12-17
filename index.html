@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>NULL//OS: The Kestrel Incident — Kestrel OS 98</title>
+  <link rel="stylesheet" href="css/win98.css" />
+</head>
+<body class="crt-active">
+  <!-- BIOS / SPLASH / LOGIN -->
+  <div id="boot-screen" class="boot-screen">
+    <div id="bios-stage" class="bios-stage">
+      <div class="bios-header">
+        <div>NULL//OS: THE KESTREL INCIDENT — Asset #KS-0492</div>
+        <div>KestrelBIOS Modular BIOS v4.51PG • "A computer that was never meant to be opened."</div>
+      </div>
+      <pre id="bios-log" class="bios-log"></pre>
+      <div class="bios-footer">
+        <span>Press DEL to enter SETUP, or wait for OS boot...</span>
+        <button id="skip-boot-btn" class="bios-skip-btn">[Skip POST]</button>
+      </div>
+    </div>
+
+    <div id="splash-stage" class="splash-stage hidden">
+      <div class="splash-card">
+        <div class="splash-logo-grid">
+          <div class="sq sq1"></div><div class="sq sq2"></div>
+          <div class="sq sq3"></div><div class="sq sq4"></div>
+        </div>
+        <div class="splash-title">Kestrel<span>OS 98</span></div>
+        <div class="splash-sub">NULL//OS: The Kestrel Incident • Build 4.10.1999</div>
+        <div class="splash-bar-track"><div class="splash-bar-fill"></div></div>
+        <div class="splash-hint">Starting protected-mode device drivers...</div>
+      </div>
+    </div>
+
+    <div id="login-stage" class="login-stage hidden">
+      <div id="sticky-note" class="sticky-note" title="Tap to inspect sticky note">
+        <div class="sticky-pin"></div>
+        <div class="sticky-title">MEMO - #0492</div>
+        <div class="sticky-body">
+          Maya —<br />
+          Temp password:<br />
+          <code>sunflower99</code><br />
+          <span class="sticky-sub">(REMOVE BEFORE AUDIT!)</span>
+        </div>
+        <div class="sticky-action">[Type password to log on]</div>
+      </div>
+
+      <div class="win-dialog login-dialog">
+        <div class="win-titlebar active">
+          <span class="win-title-text">Kestrel OS 98 — Enter Network Password</span>
+          <div class="win-controls">
+            <button class="win-btn" id="login-help-btn" title="Hint">?</button>
+          </div>
+        </div>
+        <div class="login-body">
+          <div class="login-icon-col"><div class="key-badge">🔑</div></div>
+          <div class="login-form-col">
+            <p class="login-desc">Log on to abandoned Workstation #KS-0492.</p>
+            <div class="form-row">
+              <label for="login-user"><u>U</u>ser name:</label>
+              <input id="login-user" type="text" value="mchen" readonly />
+            </div>
+            <div class="form-row">
+              <label for="login-pass"><u>P</u>assword:</label>
+              <input id="login-pass" type="password" placeholder="check sticky note..." autofocus />
+            </div>
+            <div class="form-row">
+              <label for="login-domain">Log on <u>t</u>o:</label>
+              <input id="login-domain" type="text" value="KESTREL_CORP (OFFLINE)" readonly />
+            </div>
+            <div id="login-error" class="login-error hidden">Incorrect password. Check the yellow sticky note!</div>
+          </div>
+          <div class="login-btn-col">
+            <button id="login-ok-btn" class="win98-btn default-btn">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN DESKTOP -->
+  <div id="desktop" class="desktop hidden">
+    <div id="desktop-icons" class="desktop-icons"></div>
+    <div id="window-layer" class="window-layer"></div>
+
+    <div id="secret-toast" class="secret-toast hidden">
+      <div class="secret-toast-icon">🔎</div>
+      <div class="secret-toast-content">
+        <div class="secret-toast-title">EVIDENCE DISCOVERED</div>
+        <div id="secret-toast-msg" class="secret-toast-msg"></div>
+      </div>
+    </div>
+
+    <div id="start-menu" class="start-menu hidden">
+      <div class="start-sidebar"><span>Kestrel<b>OS 98</b></span></div>
+      <div id="start-menu-items" class="start-items"></div>
+    </div>
+
+    <div id="context-menu" class="context-menu hidden"></div>
+
+    <div id="taskbar" class="taskbar">
+      <button id="start-btn" class="start-btn">
+        <span class="start-flag">❖</span>
+        <span>Start</span>
+      </button>
+      <button id="show-desktop-btn" class="tray-icon-btn" title="Show Desktop (Minimize All)">🖥️</button>
+      <div class="taskbar-divider"></div>
+      <div id="taskbar-windows" class="taskbar-windows"></div>
+      <div class="system-tray">
+        <button id="tray-evidence" class="tray-pill" title="Open Investigation Board">
+          🔍 <span id="tray-evidence-count">0/10</span>
+        </button>
+        <button id="tray-watch" class="tray-icon-btn" title="KestrelWatch.exe Status (Task Manager)">👁️</button>
+        <button id="tray-notes" class="tray-icon-btn" title="Case Scratchpad">📝</button>
+        <button id="tray-crt" class="tray-icon-btn" title="Toggle CRT Scanlines">📺</button>
+        <button id="tray-music" class="tray-icon-btn" title="Play / Pause Soundtrack">▶️</button>
+        <button id="tray-sound" class="tray-icon-btn" title="Mute All Audio">🔊</button>
+        <span id="tray-clock" class="tray-clock" title="Nov 14, 1999">02:18 AM</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN SAVER OVERLAY -->
+  <div id="screensaver" class="screensaver hidden">
+    <div class="ss-float">
+      <div class="ss-title">KESTREL OS 98 // STANDBY</div>
+      <div class="ss-secret">[KESTRELWATCH DAEMON]: ASSET #KS-0492 MONITORED — CHECK C:\KESTREL\.BLACKBOX AFTER 8 CLUES</div>
+      <div class="ss-sub">Move mouse or tap anywhere to resume</div>
+    </div>
+  </div>
+
+  <!-- BSOD OVERLAY -->
+  <div id="bsod-screen" class="bsod-screen hidden">
+    <div class="bsod-box">
+      <div class="bsod-pill">Kestrel OS 98</div>
+      <p>A fatal exception 0E has occurred at 0028:C0011E36 in VXD VMM(01) + 00010E36.<br/>
+         The current application or system kernel call has been terminated.</p>
+      <p>*  Attempted illegal modification to protected system core.<br/>
+         *  Compliance Audit Daemon recorded Asset #KS-0492 fault.</p>
+      <p class="bsod-prompt">Press any key or click anywhere to soft-reboot safely...</p>
+    </div>
+  </div>
+
+  <!-- ENDING MODAL (A: TRUTH / B: WHISTLEBLOWER / C: COVER-UP) -->
+  <div id="ending-overlay" class="ending-overlay hidden">
+    <div class="win-dialog ending-dialog">
+      <div class="win-titlebar active">
+        <span class="win-title-text" id="ending-win-title">Case Resolution</span>
+        <div class="win-controls">
+          <button class="win-btn" id="ending-close-btn">✕</button>
+        </div>
+      </div>
+      <div class="ending-body" id="ending-body">
+        <div class="newspaper-mast" id="ending-mast"></div>
+        <div class="newspaper-sub" id="ending-sub"></div>
+        <h2 class="newspaper-head" id="ending-head"></h2>
+        <p class="newspaper-copy" id="ending-copy"></p>
+        <div id="ending-stats" class="ending-stats"></div>
+        <div class="ending-actions">
+          <button id="ending-continue-btn" class="win98-btn default-btn">Keep Exploring OS</button>
+          <button id="ending-reset-btn" class="win98-btn">Reset Laptop (New Game)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="crt-overlay" class="crt-overlay"></div>
+
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/vfs.js"></script>
+  <script defer src="js/watch.js"></script>
+  <script defer src="js/wm.js"></script>
+  <script defer src="js/board.js"></script>
+  <script defer src="js/apps.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
